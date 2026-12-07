@@ -6,6 +6,48 @@
 <title>Escala de Manutenção — Sistema Prisional</title>
 <link rel="stylesheet" href="estilo.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="escala-layout-fix">
+/* Ajustes exclusivos da página Escala de Manutenção. */
+.escala-page {
+  box-sizing: border-box;
+  width: calc(100vw - var(--sidebar-mini, 76px) - 64px);
+  max-width: none;
+  margin-left: calc(var(--sidebar-mini, 76px) + 32px);
+  margin-right: 32px;
+  padding: 30px 0 56px;
+  transition: width .24s ease, margin-left .24s ease;
+}
+@media (min-width: 761px) {
+  body:has(.sidebar:hover) .escala-page,
+  body:has(.sidebar:focus-within) .escala-page {
+    width: calc(100vw - var(--sidebar-wide, 258px) - 64px);
+    margin-left: calc(var(--sidebar-wide, 258px) + 32px);
+  }
+}
+.escala-page .escala-card { width: 100%; min-width: 0; }
+.escala-page .escala-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+  align-items: start;
+}
+.escala-page .escala-field { min-width: 0; }
+.escala-page .escala-field-wide { grid-column: 1 / -1; }
+.escala-page .escala-field label { display: block; margin: 0 0 7px; }
+.escala-page .escala-field input,
+.escala-page .escala-field select,
+.escala-page .escala-field textarea { width: 100%; max-width: none; }
+.escala-page .escala-field textarea { min-height: 120px; resize: vertical; }
+.escala-page .escala-table-wrap { width: 100%; overflow-x: auto; }
+.escala-page table { width: 100%; min-width: 680px; }
+@media (max-width: 760px) {
+  .escala-page { width: auto; max-width: none; margin: 0; padding: 22px 14px 40px; }
+  .escala-page .escala-form-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .escala-page .escala-field-wide { grid-column: auto; }
+}
+</style>
+
 </head>
 <body>
   <header class="app-topbar">
@@ -29,8 +71,8 @@
     <div class="sidebar-footer"><span class="sidebar-status-dot"></span><span class="nav-label">GSTI Prisional</span></div>
   </aside>
 
-  <main class="container escala-container">
-    <div class="card">
+  <main class="container escala-page">
+    <section class="card escala-card">
       <h2>🗓️ Agendar visita de manutenção</h2>
 
       <div class="escala-form-grid">
@@ -38,17 +80,14 @@
           <label for="unidade">Unidade</label>
           <select id="unidade"></select>
         </div>
-
         <div class="escala-field">
           <label for="data">Data</label>
           <input id="data" type="date">
         </div>
-
         <div class="escala-field escala-field-wide">
           <label for="tecnico">Técnico responsável</label>
           <input id="tecnico" placeholder="Nome do técnico">
         </div>
-
         <div class="escala-field escala-field-wide">
           <label for="observacao">Observação</label>
           <textarea id="observacao" placeholder="O que será verificado, motivo da visita, etc. (opcional)"></textarea>
@@ -57,17 +96,17 @@
 
       <button class="btn" onclick="salvar()">Agendar</button>
       <div id="mensagem" class="msg"></div>
-    </div>
+    </section>
 
-    <div class="card">
+    <section class="card escala-card">
       <h2>Próximas visitas agendadas</h2>
-      <table>
+      <div class="escala-table-wrap"><table>
         <thead>
           <tr><th>Data</th><th>Unidade</th><th>Técnico</th><th>Observação</th><th></th></tr>
         </thead>
         <tbody id="listaEscala"></tbody>
-      </table>
-    </div>
+      </table></div>
+    </section>
   </main>
 
   <script src="supabaseClient.js"></script>
