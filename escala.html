@@ -29,21 +29,31 @@
     <div class="sidebar-footer"><span class="sidebar-status-dot"></span><span class="nav-label">GSTI Prisional</span></div>
   </aside>
 
-  <div class="container">
+  <main class="container escala-container">
     <div class="card">
       <h2>🗓️ Agendar visita de manutenção</h2>
 
-      <label>Unidade</label>
-      <select id="unidade"></select>
+      <div class="escala-form-grid">
+        <div class="escala-field">
+          <label for="unidade">Unidade</label>
+          <select id="unidade"></select>
+        </div>
 
-      <label>Data</label>
-      <input id="data" type="date">
+        <div class="escala-field">
+          <label for="data">Data</label>
+          <input id="data" type="date">
+        </div>
 
-      <label>Técnico responsável</label>
-      <input id="tecnico" placeholder="Nome do técnico">
+        <div class="escala-field escala-field-wide">
+          <label for="tecnico">Técnico responsável</label>
+          <input id="tecnico" placeholder="Nome do técnico">
+        </div>
 
-      <label>Observação</label>
-      <textarea id="observacao" placeholder="O que será verificado, motivo da visita, etc. (opcional)"></textarea>
+        <div class="escala-field escala-field-wide">
+          <label for="observacao">Observação</label>
+          <textarea id="observacao" placeholder="O que será verificado, motivo da visita, etc. (opcional)"></textarea>
+        </div>
+      </div>
 
       <button class="btn" onclick="salvar()">Agendar</button>
       <div id="mensagem" class="msg"></div>
@@ -58,7 +68,7 @@
         <tbody id="listaEscala"></tbody>
       </table>
     </div>
-  </div>
+  </main>
 
   <script src="supabaseClient.js"></script>
   <script>

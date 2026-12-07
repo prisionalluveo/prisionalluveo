@@ -218,3 +218,41 @@ td select{min-width:120px;min-height:34px;padding:6px 9px}
 .dashboard-hero-action:hover{color:#032321;filter:brightness(1.06);transform:translateY(calc(-50% - 1px))}
 @media(max-width:900px){.dashboard-hero{min-height:210px}.dashboard-hero-content{padding-right:155px}.dashboard-hero-action{right:18px;padding:10px 12px;font-size:10px}}
 @media(max-width:640px){.dashboard-hero{min-height:270px;align-items:flex-start;padding:25px 20px 76px;margin-bottom:18px}.dashboard-hero:after{background:linear-gradient(90deg,rgba(3,17,34,.96),rgba(3,20,39,.78) 62%,rgba(3,18,34,.35))}.dashboard-hero-image{object-position:57% center}.dashboard-hero-content{padding:0;max-width:100%}.dashboard-hero h1{font-size:27px;max-width:440px}.dashboard-hero-content>p{font-size:12px;max-width:420px}.dashboard-hero-action{top:auto;bottom:17px;left:20px;right:auto;transform:none}.dashboard-hero-action:hover{transform:translateY(-1px)}}
+
+
+/* Escala de manutenção — aproveita a largura da tela e mantém o conteúdo equilibrado */
+@media (min-width: 761px) {
+  .escala-container {
+    box-sizing: border-box;
+    width: calc(100vw - var(--sidebar-mini) - 48px);
+    max-width: none;
+    margin-left: calc(var(--sidebar-mini) + 24px);
+    margin-right: 24px;
+    padding: 28px 0 56px;
+  }
+  /* O menu expandido sobrepõe a área de conteúdo, sem comprimir os formulários. */
+  .sidebar:hover ~ .escala-container,
+  .sidebar:focus-within ~ .escala-container {
+    width: calc(100vw - var(--sidebar-mini) - 48px);
+    margin-left: calc(var(--sidebar-mini) + 24px);
+  }
+}
+.escala-container > .card {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.escala-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.escala-field { min-width: 0; }
+.escala-field-wide { grid-column: 1 / -1; }
+.escala-field label { margin-top: 13px; }
+.escala-field textarea { min-height: 112px; }
+@media (max-width: 760px) {
+  .escala-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .escala-field-wide { grid-column: auto; }
+}
