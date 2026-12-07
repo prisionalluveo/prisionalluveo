@@ -65,6 +65,13 @@ async function obterPerfil(sessao) {
 // Esconde da navegação os itens marcados com class="somente-admin"
 // quando o usuário logado não for admin, e mostra o nome dele ao lado do Sair
 async function aplicarPermissoesNav(sessao) {
+  // Destaca a página atual na navegação principal.
+  const paginaAtual = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase()
+  document.querySelectorAll('.topo nav a[href]').forEach(link => {
+    const destino = (link.getAttribute('href') || '').split('/').pop().toLowerCase()
+    if (destino === paginaAtual) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  })
   const perfil = await obterPerfil(sessao)
   if (perfil.papel !== 'admin') {
     document.querySelectorAll('.somente-admin').forEach(el => el.remove())
