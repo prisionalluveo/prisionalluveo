@@ -171,23 +171,8 @@ td select{min-width:120px;min-height:34px;padding:6px 9px}
 @media(prefers-reduced-motion:reduce){.sidebar,.sidebar nav a,.nav-label,.sidebar-backdrop{transition:none!important}}
 
 
-/* Ajuste de layout v3: evita que o menu expandido cubra o conteúdo */
-@media (min-width: 761px) {
-  .container {
-    box-sizing: border-box;
-    width: min(1360px, calc(100vw - var(--sidebar-mini) - 64px));
-    max-width: 1360px;
-    margin-left: calc(var(--sidebar-mini) + 32px);
-    margin-right: 32px;
-    padding: 34px 0 56px;
-    transition: margin-left .24s ease, width .24s ease;
-  }
-  .sidebar:hover ~ .container,
-  .sidebar:focus-within ~ .container {
-    width: min(1360px, calc(100vw - var(--sidebar-wide) - 64px));
-    margin-left: calc(var(--sidebar-wide) + 32px);
-  }
-}
+/* Menu lateral: expansão sobreposta, sem deslocar o conteúdo.
+   O .container mantém a margem da sidebar recolhida; a sidebar tem z-index maior. */
 @media (max-width: 760px) {
   .container {
     box-sizing: border-box;
