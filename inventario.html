@@ -8,21 +8,26 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="topo">
-    <div class="marca">🔒 Sistema Prisional</div>
+  <header class="app-topbar">
+    <button class="sidebar-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebarNav"><span></span><span></span><span></span></button>
+    <div class="topbar-brand"><span class="brand-mark">G</span><span>🔒 Sistema Prisional</span></div>
+    <div class="topbar-user"><span id="usuarioLogado" style="color:#9ca3af; font-size:13px; margin-right:12px"></span><button onclick="sair()" class="logout-btn">Sair</button></div>
+  </header>
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+  <aside class="sidebar" id="sidebarNav" aria-label="Navegação principal">
+    <div class="sidebar-caption">MENU PRINCIPAL</div>
     <nav>
-      <a href="index.html">Dashboard</a>
-      <a href="inventario.html">Inventário</a>
-      <a href="infraestrutura.html">Infraestrutura</a>
-      <a href="plantao.html">Rotina de Trabalho</a>
-      <a href="escala.html">Escala de Manutenção</a>
-      <a href="ordens.html">Ordens de Fornecimento</a>
-      <a href="projetos.html">Projetos</a>
-      <a href="usuarios.html" class="somente-admin">Usuários</a>
+      <a href="index.html"><span class="nav-ico" aria-hidden="true">▦</span><span class="nav-label">Dashboard</span></a>
+      <a href="inventario.html"><span class="nav-ico" aria-hidden="true">▣</span><span class="nav-label">Inventário</span></a>
+      <a href="infraestrutura.html"><span class="nav-ico" aria-hidden="true">⌁</span><span class="nav-label">Infraestrutura</span></a>
+      <a href="plantao.html"><span class="nav-ico" aria-hidden="true">☷</span><span class="nav-label">Rotina de Trabalho</span></a>
+      <a href="escala.html"><span class="nav-ico" aria-hidden="true">▦</span><span class="nav-label">Escala de Manutenção</span></a>
+      <a href="ordens.html"><span class="nav-ico" aria-hidden="true">▤</span><span class="nav-label">Ordens de Fornecimento</span></a>
+      <a href="projetos.html"><span class="nav-ico" aria-hidden="true">◇</span><span class="nav-label">Projetos</span></a>
+      <a href="usuarios.html" class="somente-admin"><span class="nav-ico" aria-hidden="true">♙</span><span class="nav-label">Usuários</span></a>
     </nav>
-    <span id="usuarioLogado" style="color:#9ca3af; font-size:13px; margin-right:12px"></span>
-    <button onclick="sair()">Sair</button>
-  </div>
+    <div class="sidebar-footer"><span class="sidebar-status-dot"></span><span class="nav-label">GSTI Prisional</span></div>
+  </aside>
 
   <div class="container">
     <div class="card">
@@ -214,5 +219,20 @@
 
     iniciar()
   </script>
+
+<script>
+(function(){
+  const side=document.querySelector('.sidebar');
+  const toggle=document.querySelector('.sidebar-toggle');
+  const backdrop=document.querySelector('.sidebar-backdrop');
+  if(!side||!toggle)return;
+  const close=()=>{side.classList.remove('is-open');document.body.classList.remove('sidebar-open');toggle.setAttribute('aria-expanded','false');};
+  toggle.addEventListener('click',()=>{const open=!side.classList.contains('is-open');side.classList.toggle('is-open',open);document.body.classList.toggle('sidebar-open',open);toggle.setAttribute('aria-expanded',String(open));});
+  if(backdrop)backdrop.addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  const current=location.pathname.split('/').pop()||'index.html';
+  side.querySelectorAll('nav a').forEach(a=>{if((a.getAttribute('href')||'').split('?')[0]===current){a.setAttribute('aria-current','page');}});
+})();
+</script>
 </body>
 </html>
